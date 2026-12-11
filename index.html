@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -512,26 +513,26 @@ document.getElementById("book-form").addEventListener("submit",async e=>{
   document.getElementById("r-copy").onclick=e2=>copyText(msg,e2.currentTarget);
   const form=e.target,sent=document.getElementById("f-sent"),r=document.getElementById("f-result"),btn=document.getElementById("f-submit");
   sent.hidden=true;r.hidden=true;
-  // On the live website, send the request straight to the owner's email (FormSubmit).
+  // On the live website, send the request straight to the owner's email (Web3Forms).
   const live=location.protocol==="https:"&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
   if(live&&!v("f-bot")){
     btn.disabled=true;const lbl=btn.querySelector("span"),orig=lbl.textContent;lbl.textContent=t("sending");
     const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
     try{
       const data={
-        _subject:lines[0]+" – "+v("f-name"),
-        _template:"table",
-        _captcha:"false",
+        access_key:"194afd41-fcc5-4ccb-a519-6cc7d798b422",
+        subject:lines[0]+" – "+v("f-name"),
+        from_name:"Berkshire County Ready website",
         Name:v("f-name"),Phone:v("f-phone"),Email:v("f-email")||"—",
         Vehicle:v("f-vehicle"),Service:v("f-service"),
         "Preferred date":(v("f-date")||"—")+" ("+timeSel.options[timeSel.selectedIndex].text+")",
         Language:v("f-lang"),"Loaner car":loanSel.options[loanSel.selectedIndex].text,
         Notes:v("f-notes")||"—"
       };
-      if(v("f-email"))data._replyto=v("f-email");
-      const res=await fetch("https://formsubmit.co/ajax/ygolavarrietac@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:ctl.signal});
+      if(v("f-email"))data.replyto=v("f-email");
+      const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:ctl.signal});
       const out=await res.json().catch(()=>({}));
-      if(res.ok&&String(out.success)==="true"){form.querySelectorAll("input,textarea").forEach(el=>{el.value=""});
+      if(res.ok&&out.success===true){form.querySelectorAll("input,textarea").forEach(el=>{el.value=""});
         clearTimeout(timer);lbl.textContent=orig;sent.hidden=false;btn.disabled=false;sent.scrollIntoView({block:"nearest"});return}
     }catch(_){}
     clearTimeout(timer);lbl.textContent=orig;btn.disabled=false;
