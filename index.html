@@ -439,12 +439,12 @@ const ES={
  bk_eyebrow:"Escríbanos",bk_h:"Mándenos una solicitud",bk_p:"Díganos qué necesita su carro. Su solicitud nos llega directo al email y le llamamos o mandamos texto para darle hora y un presupuesto gratis.",
  bk_note_h:"¿Necesita ayuda ahora mismo?",bk_note_p:"Si se descompuso o es una emergencia, llame o escriba por WhatsApp al (413) 212-6622 para llegar rápido.",
  f_name:"Su nombre",f_phone:"Teléfono",f_email:"Email (opcional)",s_h:"¡Solicitud enviada!",s_p:"Gracias. Recibimos su solicitud y le llamaremos o mandaremos texto pronto. ¿Necesita ayuda antes? Llame o escriba por WhatsApp al (413) 212-6622.",f_vehicle:"Vehículo (año, marca, modelo)",f_service:"Servicio que necesita",f_date:"Fecha preferida (opcional)",f_time:"Hora del día",t_m:"Mañana",t_d:"Mediodía",t_a:"Tarde",
- f_lang:"Idioma preferido",f_loaner:"¿Necesita carro de préstamo?",no:"No",yes:"Sí, por favor",f_notes:"¿Qué le pasa al carro? (opcional)",f_submit:"Mandar solicitud",
+ f_lang:"Idioma preferido",f_loaner:"¿Necesita carro de préstamo?",no:"No",yes:"Sí, por favor",f_notes:"¿Qué le pasa al carro? (opcional)",f_submit:"Mandar solicitud",sending:"Enviando…",
  r_h:"Su solicitud no se envió",r_p:"Por favor mándenosla por WhatsApp, texto o email y le contestamos.",r_text:"Mandar texto",r_mail:"Mandar email",r_copy:"Copiar",
  r_fallback:"WhatsApp / Texto: (413) 212-6622 · Email: berkreadyauto@gmail.com",hablamos:"Hablamos español.",call_now:"Llame ya",
  err:"Por favor llene su nombre, teléfono, vehículo y servicio.",err_date:"Elija hoy o una fecha posterior.",copied:"Copiado",other:"Otro / no estoy seguro",free:"Presupuesto gratis",from:"desde"
 };
-const EN_EXTRA={err:"Please fill in your name, phone, vehicle and service.",err_date:"Pick today or a later date.",copied:"Copied",other:"Other / not sure",free:"Free estimate",from:"from"};
+const EN_EXTRA={err:"Please fill in your name, phone, vehicle and service.",err_date:"Pick today or a later date.",copied:"Copied",sending:"Sending…",other:"Other / not sure",free:"Free estimate",from:"from"};
 let lang="en";const EN={};
 document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]??=el.textContent});
 document.querySelectorAll("[data-i18n-html]").forEach(el=>{EN[el.dataset.i18nHtml]??=el.innerHTML});
@@ -490,8 +490,9 @@ document.getElementById("book-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   const err=document.getElementById("f-err");
-  if(!v("f-name")||!v("f-phone")||!v("f-vehicle")||!v("f-service")){err.textContent=t("err");err.hidden=false;return}
-  if(v("f-date")&&v("f-date")<tomorrow){err.textContent=t("err_date");err.hidden=false;return}
+  const missing=["f-name","f-phone","f-vehicle","f-service"].find(id=>!v(id));
+  if(missing){err.textContent=t("err");err.hidden=false;const m=document.getElementById(missing);m.scrollIntoView({block:"center"});m.focus();return}
+  if(v("f-date")&&v("f-date")<tomorrow){err.textContent=t("err_date");err.hidden=false;document.getElementById("f-date").focus();return}
   err.hidden=true;
   const es=lang==="es";
   const timeSel=document.getElementById("f-time");const loanSel=document.getElementById("f-loaner");
@@ -514,7 +515,8 @@ document.getElementById("book-form").addEventListener("submit",async e=>{
   // On the live website, send the request straight to the owner's email (FormSubmit).
   const live=location.protocol==="https:"&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
   if(live&&!v("f-bot")){
-    btn.disabled=true;
+    btn.disabled=true;const lbl=btn.querySelector("span"),orig=lbl.textContent;lbl.textContent=t("sending");
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
     try{
       const data={
         _subject:lines[0]+" – "+v("f-name"),
@@ -527,15 +529,15 @@ document.getElementById("book-form").addEventListener("submit",async e=>{
         Notes:v("f-notes")||"—"
       };
       if(v("f-email"))data._replyto=v("f-email");
-      const res=await fetch("https://formsubmit.co/ajax/ygolavarrietac@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+      const res=await fetch("https://formsubmit.co/ajax/ygolavarrietac@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data),signal:ctl.signal});
       const out=await res.json().catch(()=>({}));
       if(res.ok&&String(out.success)==="true"){form.querySelectorAll("input,textarea").forEach(el=>{el.value=""});
-        sent.hidden=false;btn.disabled=false;sent.scrollIntoView({block:"nearest"});return}
+        clearTimeout(timer);lbl.textContent=orig;sent.hidden=false;btn.disabled=false;sent.scrollIntoView({block:"nearest"});return}
     }catch(_){}
-    btn.disabled=false;
+    clearTimeout(timer);lbl.textContent=orig;btn.disabled=false;
   }
   // Backup: let the customer send it themselves.
-  r.hidden=false;r.scrollIntoView({block:"nearest"});
+  r.hidden=false;r.scrollIntoView({block:"center"});
 });
 
 let saved="en";try{saved=localStorage.getItem("bcr-lang")||"en"}catch(e){}
