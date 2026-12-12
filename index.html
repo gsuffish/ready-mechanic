@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -77,8 +76,8 @@ nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .hero h1 em{font-style:normal;color:var(--yellow)}
 .hero .lede{font-size:23px;max-width:34ch;margin-top:16px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .bilingual{margin-top:18px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:.95}
-.hero .bilingual span{background:color-mix(in srgb,var(--on-green) 14%,transparent);padding:5px 12px;border-radius:999px;font-size:17px}
+.hero .bilingual{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;line-height:1.4;color:var(--on-green)}
+.hero .bilingual svg{width:24px;height:24px;flex:none;color:var(--yellow)}
 .hills{position:absolute;left:0;right:0;bottom:-2px;height:60px;width:100%;pointer-events:none}
 .hills path{fill:var(--bg)}
 .callcard{background:var(--yellow);color:var(--on-yellow);border-radius:16px;padding:24px;position:relative;z-index:1}
@@ -192,6 +191,7 @@ footer small{font-size:18px}
   </symbol>
   <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
   <symbol id="chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 0 1 12 4m-3.2 4c-.2 0-.5 0-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7s1.6-.6 1.8-1.3.2-1.2.2-1.3l-.4-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></symbol>
+  <symbol id="talk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h12v8H8l-4 3v-3H3z M18 9h3v8h-1v3l-4-3h-5v-2"/></symbol>
   <symbol id="cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 8H5v9h14z"/></symbol>
 </svg>
 
@@ -226,7 +226,7 @@ footer small{font-size:18px}
         <a class="btn btn-wa" href="https://wa.me/14132126622" target="_blank" rel="noopener"><svg><use href="#chat"/></svg><span data-i18n="cta_wa">WhatsApp us</span></a>
         <a class="btn btn-ghost" href="#book"><svg><use href="#cal"/></svg><span data-i18n="cta_book">Send a request</span></a>
       </div>
-      <p class="bilingual"><span>English</span><span>Español</span><span data-i18n="hero_lang">We speak both</span><span>WhatsApp</span></p>
+      <p class="bilingual"><svg aria-hidden="true"><use href="#talk"/></svg><span data-i18n="hero_lang">We speak English &amp; Spanish · Se habla español</span></p>
     </div>
     <aside class="callcard">
       <p class="eyebrow" data-i18n="card_eyebrow">Mobile &amp; emergency calls</p>
@@ -370,7 +370,7 @@ footer small{font-size:18px}
       <b style="font:800 24px var(--display);letter-spacing:.5px">BERKSHIRE COUNTY READY AUTOMOTIVE</b>
       <span data-i18n="tagline">Mobile &amp; Same Day Mechanic</span>
       <span>114 Bartlett Ave, Pittsfield, MA 01201</span>
-      <span><a href="tel:+14132126622">(413) 212-6622</a> · <a href="mailto:berkreadyauto@gmail.com">berkreadyauto@gmail.com</a></span>
+      <span><a href="tel:+14132126622">(413) 212-6622</a></span>
       <span><a href="https://wa.me/14132126622" target="_blank" rel="noopener">WhatsApp: (413) 212-6622</a></span>
       <small data-i18n="hablamos">Hablamos español.</small>
     </div>
@@ -423,7 +423,7 @@ const ES={
  tagline:"Mecánico móvil y el mismo día",nav_services:"Servicios",nav_prices:"Precios",nav_about:"Nosotros",nav_book:"Contacto",
  hero_eyebrow:"Especialistas en Subaru · Condado de Berkshire, MA y NY vecino",hero_h1:"Su mecánico <em>va a usted.</em>",
  hero_lede:"¿Se descompuso, no arranca o solo necesita servicio? Lo reparamos en su casa, en el trabajo o en la carretera, muchas veces el mismo día.",
- cta_call:"Llame al (413) 212-6622",cta_book:"Mandar solicitud",cta_wa:"Escríbanos por WhatsApp",card_5:"Llámenos, mándenos texto o WhatsApp",card_6:"Somos especialistas en Subaru",r_wa:"Mandar por WhatsApp",hero_lang:"Hablamos los dos",
+ cta_call:"Llame al (413) 212-6622",cta_book:"Mandar solicitud",cta_wa:"Escríbanos por WhatsApp",card_5:"Llámenos, mándenos texto o WhatsApp",card_6:"Somos especialistas en Subaru",r_wa:"Mandar por WhatsApp",hero_lang:"Hablamos español e inglés · We speak English",
  card_eyebrow:"Servicio móvil y emergencias",copy_num:"Copiar número",card_1:"Servicio el mismo día",card_2:"Presupuesto gratis antes de cualquier trabajo",card_3:"Carros de préstamo disponibles",card_4:"10 años de experiencia como mecánico",
  p1:"Vamos a usted",p1d:"Casa, trabajo o carretera en toda nuestra área de servicio.",p2:"El mismo día",p2d:"Llame en la mañana y para la tarde ya está manejando en la mayoría de los trabajos.",p3:"Presupuesto gratis",p3d:"Le damos el precio antes de empezar. Sin sorpresas.",p4:"Carros de préstamo",p4d:"Para trabajos grandes, pregunte por un carro de préstamo.",
  sos_h:"¿Se descompuso o necesita que vayamos a usted?",sos_p:"Las visitas móviles y emergencias se agendan por teléfono o WhatsApp, para llegar rápido.",
